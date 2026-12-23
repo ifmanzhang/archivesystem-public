@@ -1,5 +1,7 @@
 # ArchiveSystem
 
+[![测试](https://github.com/ifmanzhang/archivesystem-public/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ifmanzhang/archivesystem-public/actions/workflows/tests.yml)
+
 *ArchiveSystem is a local-first Windows app for browsing, searching and maintaining large RAW, photo and video libraries without ever modifying the originals.*
 
 作品页：[yifanzhang.dev/archive](https://yifanzhang.dev/archive)
@@ -13,6 +15,8 @@ ArchiveSystem 是运行在本机的素材库。它给分散在各个硬盘里的
 - **不想上传**：数据库、向量库、模型推理都在本机，服务只监听 `127.0.0.1`。
 
 ![图库：目录树、缩略图网格、EXIF 与相似搜索](docs/images/library.webp)
+
+![三维聚类：按画面相似度分组整理](docs/images/clusters.webp)
 
 ![单图查看：直方图、白平衡与基础调整](docs/images/loupe.webp)
 
@@ -67,6 +71,8 @@ ArchiveSystem 是运行在本机的素材库。它给分散在各个硬盘里的
 | Ruff、TypeScript、OpenAPI 类型一致性、依赖锁、仓库格式 | 通过 |
 | 前端生产构建 | 通过，最大 JS 文件 262 KB（上限 500 KB） |
 
+每次提交后，GitHub Actions 会在 Windows 上自动运行 Python 测试（CPU 版 PyTorch）、前端测试、浏览器交互测试和生产构建；Rust 测试只在本机运行。
+
 跳过的 1 项需要厂商 LUT 文件，仓库没有附带。测试只用合成数据，不读取真实素材。
 
 没有实测的部分：文字搜图与以图搜图的准确率、大型素材库的吞吐量、显存占用。仓库里没有这些基准，因此不给出数字。
@@ -107,7 +113,6 @@ conda run -n archivesystem python -m uvicorn backend.app.main:app --host 127.0.0
 - 仓库不附带厂商 LUT。没有匹配 LUT 的 Log 视频不能生成代理，获取方式见 [SOURCES.md](backend/app/domains/video/luts/builtin/SOURCES.md)。
 - 没有 ExifTool 时，只能读到相机型号、尺寸等少量元数据。
 - CUDA 视频处理程序需要自行编译（`native/video_worker`）；没有它时改用 FFmpeg / PyTorch 路径。
-- 1440–1600 像素宽的窗口里，聚类页的概览卡会盖住“整理队列”标题，队列里的缩略图可能不显示。
 
 ## 第三方组件
 

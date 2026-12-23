@@ -51,6 +51,16 @@ const TAG_MODE_LABELS: Record<BulkTagMode, string> = {
   remove: "移除",
 };
 
+function ClusterPickThumbnail({ group }: { group: ImageClusterGroup }) {
+  const node =
+    group.preview_nodes.find((item) => item.asset.asset_id === group.representative_asset_id) || group.preview_nodes[0];
+  return (
+    <i className="cluster-pick-thumb" aria-hidden="true">
+      {node && <ThumbnailPreview asset={node.asset} />}
+    </i>
+  );
+}
+
 export function ClusterWorkbench({ result, job, onReloadResult, ...graphProps }: ClusterWorkbenchProps) {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("pending");
   const [saveGroupId, setSaveGroupId] = useState<string | null>(null);
@@ -102,83 +112,86 @@ export function ClusterWorkbench({ result, job, onReloadResult, ...graphProps }:
           <ClusterGraphView result={filteredResult} job={job} initialDisplayMode="groups" {...graphProps} />
         )}
 
-        <section className="cluster-map-hud cluster-map-overview" aria-label="聚类整理概览">
-          <div>
-            <span>
-              <MapIcon size={15} />
-              聚类整理
-            </span>
-            <strong>{formatCount(mapNodeCount)}</strong>
-            <em>当前空间节点</em>
-          </div>
-          <div className="cluster-map-hud-metrics">
-            <span>{formatCount(result.cluster_count)} 个相似簇</span>
-            <span>{formatCount(result.total_images)} 张图片</span>
-            <span>{formatCount(result.missing_vectors)} 缺向量</span>
-          </div>
-          <div className="cluster-map-hud-actions">
-            <button onClick={graphProps.onRefresh} disabled={graphProps.busy}>
-              <RotateCcw size={14} />
-              重新分析
-            </button>
-            <button onClick={graphProps.onBackToGrid}>返回浏览</button>
-          </div>
-        </section>
-
-        <aside className="cluster-map-queue" aria-label="聚类整理队列">
-          <header>
-            <strong>整理队列</strong>
-            <span>{formatCount(visibleGroups.length)} 个簇</span>
-          </header>
-          <section className="cluster-status-filter-panel" aria-label="簇状态筛选">
-            <h3>
-              <Filter size={14} />
-              状态
-            </h3>
-            <div className="cluster-status-filters">
-              {STATUS_FILTERS.map((filter) => (
-                <button
-                  key={filter.value}
-                  className={statusFilter === filter.value ? "active" : ""}
-                  onClick={() => setStatusFilter(filter.value)}
-                  aria-pressed={statusFilter === filter.value}
-                >
-                  <span>{filter.label}</span>
-                  <strong>{countGroups(result.clusters, filter.value)}</strong>
-                </button>
-              ))}
+        <div className="cluster-left-rail">
+          <section className="cluster-map-hud cluster-map-overview" aria-label="聚类整理概览">
+            <div>
+              <span>
+                <MapIcon size={15} />
+                聚类整理
+              </span>
+              <strong>{formatCount(mapNodeCount)}</strong>
+              <em>当前空间节点</em>
+            </div>
+            <div className="cluster-map-hud-metrics">
+              <span>{formatCount(result.cluster_count)} 个相似簇</span>
+              <span>{formatCount(result.total_images)} 张图片</span>
+              <span>{formatCount(result.missing_vectors)} 缺向量</span>
+            </div>
+            <div className="cluster-map-hud-actions">
+              <button onClick={graphProps.onRefresh} disabled={graphProps.busy}>
+                <RotateCcw size={14} />
+                重新分析
+              </button>
+              <button onClick={graphProps.onBackToGrid}>返回浏览</button>
             </div>
           </section>
-          <section className="cluster-queue-selection" aria-label="批量选择簇">
-            <button onClick={() => selection.selectVisible(visibleGroups.map((group) => group.cluster_id))} disabled={!visibleGroups.length}>
-              <CheckSquare size={14} />
-              选择可见
-            </button>
-            <button onClick={selection.clearSelection} disabled={!selectedIds.length}>
-              <Square size={14} />
-              清空
-            </button>
-          </section>
-          <section className="cluster-pick-list" aria-label="可见簇">
-            {visibleGroups.slice(0, 60).map((group) => (
-              <div key={group.cluster_id} className={graphProps.selectedClusterId === group.cluster_id ? "cluster-pick-row selected" : "cluster-pick-row"}>
-                <input
-                  type="checkbox"
-                  aria-label={`选择 ${group.label}`}
-                  checked={selection.selectedGroupIdSet.has(group.cluster_id)}
-                  onChange={() => selection.toggleGroup(group.cluster_id)}
-                />
-                <button type="button" onClick={() => graphProps.onSelectCluster(group.cluster_id)}>
-                  <span>{group.label}</span>
-                  <em>
-                    {formatCount(group.size)} 张 · {statusLabel(group)}
-                  </em>
-                </button>
+
+          <aside className="cluster-map-queue" aria-label="聚类整理队列">
+            <header>
+              <strong>整理队列</strong>
+              <span>{formatCount(visibleGroups.length)} 个簇</span>
+            </header>
+            <section className="cluster-status-filter-panel" aria-label="簇状态筛选">
+              <h3>
+                <Filter size={14} />
+                状态
+              </h3>
+              <div className="cluster-status-filters">
+                {STATUS_FILTERS.map((filter) => (
+                  <button
+                    key={filter.value}
+                    className={statusFilter === filter.value ? "active" : ""}
+                    onClick={() => setStatusFilter(filter.value)}
+                    aria-pressed={statusFilter === filter.value}
+                  >
+                    <span>{filter.label}</span>
+                    <strong>{countGroups(result.clusters, filter.value)}</strong>
+                  </button>
+                ))}
               </div>
-            ))}
-            {!visibleGroups.length && <p>这个状态下没有可见簇。</p>}
-          </section>
-        </aside>
+            </section>
+            <section className="cluster-queue-selection" aria-label="批量选择簇">
+              <button onClick={() => selection.selectVisible(visibleGroups.map((group) => group.cluster_id))} disabled={!visibleGroups.length}>
+                <CheckSquare size={14} />
+                选择可见
+              </button>
+              <button onClick={selection.clearSelection} disabled={!selectedIds.length}>
+                <Square size={14} />
+                清空
+              </button>
+            </section>
+            <section className="cluster-pick-list" aria-label="可见簇">
+              {visibleGroups.slice(0, 60).map((group) => (
+                <div key={group.cluster_id} className={graphProps.selectedClusterId === group.cluster_id ? "cluster-pick-row selected" : "cluster-pick-row"}>
+                  <input
+                    type="checkbox"
+                    aria-label={`选择 ${group.label}`}
+                    checked={selection.selectedGroupIdSet.has(group.cluster_id)}
+                    onChange={() => selection.toggleGroup(group.cluster_id)}
+                  />
+                  <button type="button" onClick={() => graphProps.onSelectCluster(group.cluster_id)}>
+                    <ClusterPickThumbnail group={group} />
+                    <span>{group.label}</span>
+                    <em>
+                      {formatCount(group.size)} 张 · {statusLabel(group)}
+                    </em>
+                  </button>
+                </div>
+              ))}
+              {!visibleGroups.length && <p>这个状态下没有可见簇。</p>}
+            </section>
+          </aside>
+        </div>
 
         {selectedIds.length > 0 && (
           <section className="cluster-bulk-action-bar" aria-label="批量整理操作">

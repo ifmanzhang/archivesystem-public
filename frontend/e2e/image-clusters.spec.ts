@@ -92,6 +92,20 @@ test("creates a cluster run and keeps cluster-to-loupe navigation reversible", a
   await expect(overview).toContainText("3 张图片");
   await expect(overview).toContainText("1 缺向量");
 
+  const queue = page.getByLabel("聚类整理队列");
+  await expect(queue.locator(".cluster-pick-row .cluster-pick-thumb")).toHaveCount(1);
+  for (const viewport of [
+    { width: 1280, height: 720 },
+    { width: 1600, height: 900 },
+  ]) {
+    await page.setViewportSize(viewport);
+    const overviewBox = await overview.boundingBox();
+    const queueBox = await queue.boundingBox();
+    if (!overviewBox || !queueBox) throw new Error("概览卡或整理队列没有显示");
+    expect(overviewBox.y + overviewBox.height).toBeLessThanOrEqual(queueBox.y);
+  }
+  await page.setViewportSize({ width: 1280, height: 720 });
+
   const rightRail = page.locator(".cluster-right-summary");
   await expect(rightRail).toContainText("聚类图谱");
   await expect(rightRail).toContainText("分析完成");
