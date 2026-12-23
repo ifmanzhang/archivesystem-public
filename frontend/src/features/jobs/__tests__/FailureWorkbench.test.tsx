@@ -39,6 +39,7 @@ describe("FailureWorkbench", () => {
     render(<FailureWorkbench selectedRootId="root-1" onError={vi.fn()} />);
 
     await waitFor(() => expect(screen.getAllByText("decode").length).toBeGreaterThan(0));
+    await waitForIdle();
     fireEvent.click(screen.getByRole("checkbox"));
     fireEvent.click(screen.getByRole("button", { name: "重试选中" }));
 
@@ -60,10 +61,12 @@ describe("FailureWorkbench", () => {
     render(<FailureWorkbench selectedRootId="" onError={vi.fn()} />);
 
     await waitFor(() => expect(screen.getByText("source missing")).toBeTruthy());
+    await waitForIdle();
     fireEvent.click(screen.getByRole("checkbox"));
     fireEvent.click(screen.getByRole("button", { name: "标记解决" }));
 
     await waitFor(() => expect(apiMocks.resolveJobItems).toHaveBeenCalledWith("job-1", ["item-1"]));
+    await waitForIdle();
 
     fireEvent.click(screen.getByRole("checkbox"));
     fireEvent.click(screen.getByRole("button", { name: "忽略" }));
@@ -102,6 +105,7 @@ describe("FailureWorkbench", () => {
     render(<FailureWorkbench selectedRootId="root-1" onError={vi.fn()} />);
 
     await waitFor(() => expect(apiMocks.failureSummary).toHaveBeenCalledWith("job-1"));
+    await waitForIdle();
     expect(apiMocks.listJobs).toHaveBeenCalledWith(expect.objectContaining({ limit: 500, root_id: "root-1" }));
     expect(screen.queryByText("other-root-job")).toBeNull();
     for (const checkbox of screen.getAllByRole("checkbox")) {
@@ -137,10 +141,12 @@ describe("FailureWorkbench", () => {
     render(<FailureWorkbench selectedRootId="root-1" onError={vi.fn()} />);
 
     await waitFor(() => expect(screen.getByText("Day1/a.raw")).toBeTruthy());
+    await waitForIdle();
     fireEvent.click(screen.getByRole("checkbox"));
     fireEvent.click(document.querySelectorAll(".failure-job-row")[1] as HTMLElement);
 
     await waitFor(() => expect(screen.getByText("Day2/b.raw")).toBeTruthy());
+    await waitForIdle();
     const retrySelected = screen.getByRole("button", { name: "重试选中" }) as HTMLButtonElement;
     expect(retrySelected.disabled).toBe(true);
     fireEvent.click(retrySelected);
@@ -148,6 +154,11 @@ describe("FailureWorkbench", () => {
     expect(apiMocks.retryJob).not.toHaveBeenCalled();
   });
 });
+
+// 操作后组件会重新加载并清空勾选；忙碌状态结束后再继续，避免勾选被随后的刷新清掉。
+async function waitForIdle() {
+  await waitFor(() => expect((screen.getByRole("button", { name: "刷新" }) as HTMLButtonElement).disabled).toBe(false));
+}
 
 function makeJob(overrides: Partial<CanonicalJob> = {}): CanonicalJob {
   return {
