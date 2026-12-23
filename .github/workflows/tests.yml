@@ -31,7 +31,9 @@ jobs:
       # 托管机器没有 NVIDIA 显卡，这里装 PyPI 上的 CPU 版 PyTorch，不用 CUDA 锁文件。
       - run: python -m pip install -r backend/requirements-dev.txt
       - run: ruff check backend/app scripts tests
+      # 从 PowerShell 7 启动会改写 PSModulePath，使测试调用的 Windows PowerShell 5.1 找不到自带命令。
       - run: python -W error::ResourceWarning -m unittest discover -s tests
+        shell: cmd
 
   frontend:
     name: 前端测试与构建
