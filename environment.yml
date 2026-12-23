@@ -1,0 +1,21 @@
+name: archivesystem
+channels:
+  - conda-forge
+  - nodefaults
+platforms:
+  - win-64
+dependencies:
+  # Conda owns the Windows runtime and native command-line tools only.
+  # Python application packages are resolved from the hashed backend pip locks.
+  - python=3.12.13
+  # Node 25 exposes an incomplete process-global localStorage that conflicts
+  # with jsdom/Vitest. Keep the tested LTS major deterministic.
+  - nodejs=20.20.2
+  - pip
+  # PyTorch 2.11 declares setuptools<82; keep bootstrap ownership in Conda.
+  - setuptools<82
+  - wheel
+  - packaging=26.2
+  - tzdata=2025c
+  - ffmpeg
+  - exiftool=13.58

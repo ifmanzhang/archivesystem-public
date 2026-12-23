@@ -1,0 +1,46 @@
+.panel {
+  display: grid;
+  gap: 6px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 24px;
+  color: #b0b0b0;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.root-form,
+.collection-form {
+  display: grid;
+  gap: 7px;
+}
+
+.root-form {
+  grid-template-columns: minmax(0, 1fr) 34px 34px;
+}
+
+.import-option-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 24px;
+  color: #c8c8c8;
+  font-size: 12px;
+  user-select: none;
+}
+
+.import-option-row input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+}
+
+.collection-form {
+  grid-template-columns: minmax(0, 1fr) 34px;
+}
+

@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "generated_for": "ArchiveSystem local video proxy pipeline",
+  "downloads": [
+    {
+      "id": "dji_mavic4pro_dlogm_rec709",
+      "vendor": "DJI",
+      "source_page": "https://www.dji.com/uk/downloads/softwares/mavic-4-pro-dlog-m-to-rec709-lut",
+      "url": "https://terra-1-g.djicdn.com/851d20f7b9f64838a34cd02351370894/WA341%20LUT/DJI%20Mavic%204%20Pro%20D-Log%20M%20to%20Rec.709%20V1.cube",
+      "kind": "cube",
+      "target": "dji/DJI_Mavic_4_Pro_D-Log_M_to_Rec709.cube"
+    },
+    {
+      "id": "dji_mavic4pro_dlog_rec709",
+      "vendor": "DJI",
+      "source_page": "https://www.dji.com/uk/downloads/softwares/mavic-4-pro-dlog-to-rec709-lut",
+      "url": "https://terra-1-g.djicdn.com/851d20f7b9f64838a34cd02351370894/WA341%20LUT/DJI%20Mavic%204%20Pro%20D-Log%20to%20Rec.709%20V1.cube",
+      "kind": "cube",
+      "target": "dji/DJI_Mavic_4_Pro_D-Log_to_Rec709.cube"
+    },
+    {
+      "id": "dji_mavic3_dlogm_rec709",
+      "vendor": "DJI",
+      "source_page": "https://www.dji.com/uk/downloads/softwares/dji-mavic-3-d-log-m-709-lut",
+      "url": "https://terra-1-g.djicdn.com/851d20f7b9f64838a34cd02351370894/M3/DJI%20Mavic%203%20D-Log%20M%20to%20Rec.709%20V1.cube",
+      "kind": "cube",
+      "target": "dji/DJI_Mavic_3_D-Log_M_to_Rec709.cube"
+    },
+    {
+      "id": "dji_mini4pro_dlogm_rec709",
+      "vendor": "DJI",
+      "source_page": "https://www.dji.com/uk/downloads/softwares/mini-4-pro-dlog-to-rec709",
+      "url": "https://terra-1-g.djicdn.com/851d20f7b9f64838a34cd02351370894/140%20lut/DJI%20Mini%204%20Pro%20D-Log%20M%20to%20Rec.709%20V1_.cube",
+      "kind": "cube",
+      "target": "dji/DJI_Mini_4_Pro_D-Log_M_to_Rec709.cube"
+    },
+    {
+      "id": "dji_generic_dlogm_rec709",
+      "vendor": "DJI",
+      "source_page": "https://www.dji.com/uk/downloads",
+      "url": "https://docs.djicdn.com/Products+info/DLog-M+to+Rec709.cube",
+      "kind": "cube",
+      "target": "dji/DLog-M_to_Rec709.cube"
+    },
+    {
+      "id": "sony_s709_slog3",
+      "vendor": "Sony",
+      "source_page": "https://support.sony.jp/electronics/support/articles/00301038",
+      "url": "https://support.d-imaging.sony.co.jp/download/NEX/vcFhmg6zov/s709Cubes.zip?fm=ja",
+      "kind": "zip",
+      "target_dir": "sony"
+    },
+    {
+      "id": "canon_lookup_table_201911",
+      "vendor": "Canon",
+      "source_page": "https://www.canon.com.au/support/sims-content?cid=6AB7C75771504DCFA6ED41009D528CCB&pid=bf0c3acf7a3f452e954ce3fc004420e4",
+      "url": "https://pdisp01.c-wss.com/gdl/WWUFORedirectTarget.do?id=MDIwMDAwNjAzOTAx&cmp=ABR&lang=EN",
+      "kind": "zip",
+      "target_dir": "canon",
+      "optional": true
+    }
+  ],
+  "rules": [
+    {
+      "name": "DJI Mavic 4 Pro D-Log M to Rec.709",
+      "vendor": "DJI",
+      "file": "dji/DJI_Mavic_4_Pro_D-Log_M_to_Rec709.cube",
+      "priority": 110,
+      "all": [["dji"], ["mavic 4 pro", "mavic4pro"], ["d-log m", "dlog m", "dlogm"]]
+    },
+    {
+      "name": "DJI Mavic 4 Pro D-Log to Rec.709",
+      "vendor": "DJI",
+      "file": "dji/DJI_Mavic_4_Pro_D-Log_to_Rec709.cube",
+      "priority": 105,
+      "all": [["dji"], ["mavic 4 pro", "mavic4pro"], ["d-log", "dlog"]]
+    },
+    {
+      "name": "DJI Mavic 3 D-Log M to Rec.709",
+      "vendor": "DJI",
+      "file": "dji/DJI_Mavic_3_D-Log_M_to_Rec709.cube",
+      "priority": 95,
+      "all": [["dji"], ["mavic 3", "mavic3"], ["d-log m", "dlog m", "dlogm"]]
+    },
+    {
+      "name": "DJI Mini 4 Pro D-Log M to Rec.709",
+      "vendor": "DJI",
+      "file": "dji/DJI_Mini_4_Pro_D-Log_M_to_Rec709.cube",
+      "priority": 90,
+      "all": [["dji"], ["mini 4 pro", "mini4pro"], ["d-log m", "dlog m", "dlogm"]]
+    },
+    {
+      "name": "DJI D-Log M to Rec.709",
+      "vendor": "DJI",
+      "file": "dji/DLog-M_to_Rec709.cube",
+      "priority": 70,
+      "all": [["dji"], ["d-log m", "dlog m", "dlogm"]]
+    },
+    {
+      "name": "Sony S-Log3 S-Gamut3.Cine to s709",
+      "vendor": "Sony",
+      "file": "sony/SL3SG3Ctos709.cube",
+      "priority": 100,
+      "all": [["sony"], ["s-log3", "slog3"], ["s-gamut3.cine", "s-gamut3 cine", "sgamut3cine"]]
+    },
+    {
+      "name": "Sony S-Log3 S-Gamut3 to s709",
+      "vendor": "Sony",
+      "file": "sony/SL3SG3tos709.cube",
+      "priority": 85,
+      "all": [["sony"], ["s-log3", "slog3"], ["s-gamut3", "sgamut3"]]
+    },
+    {
+      "name": "Canon Cinema Gamut Canon Log 3 to BT.709 Wide DR",
+      "vendor": "Canon",
+      "file": "canon/CinemaGamut_CanonLog3-to-BT709_WideDR_65_FF_Ver.2.0.cube",
+      "priority": 80,
+      "all": [["canon"], ["cinemagamut", "cinema gamut"], ["canonlog3", "canon log 3", "c-log3", "clog3"]]
+    },
+    {
+      "name": "Canon BT.709 Canon Log 3 to BT.709 Wide DR",
+      "vendor": "Canon",
+      "file": "canon/BT709_CanonLog3-to-BT709_WideDR_65_FF_Ver.2.0.cube",
+      "priority": 75,
+      "all": [["canon"], ["bt709", "bt.709", "rec709", "rec.709"], ["canonlog3", "canon log 3", "c-log3", "clog3"]]
+    }
+  ]
+}

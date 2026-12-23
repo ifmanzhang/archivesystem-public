@@ -1,0 +1,2 @@
+"""Thumbnail generation domain package."""
+

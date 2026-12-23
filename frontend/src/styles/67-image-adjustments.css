@@ -1,0 +1,347 @@
+.loupe-adjust-panel {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px;
+}
+
+.adjust-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.adjust-section-header > div {
+  min-width: 0;
+}
+
+.adjust-section-header strong {
+  display: block;
+  color: #f0f0f0;
+}
+
+.adjust-section-header span {
+  display: block;
+  margin-top: 2px;
+  color: #888888;
+  font-size: 11px;
+}
+
+.adjust-section-header button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+}
+
+.adjust-preset-panel,
+.adjust-histogram {
+  margin: 0 0 14px;
+  padding: 10px;
+  border: 1px solid #303030;
+  background: #111111;
+}
+
+.adjust-preset-row label {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  color: #cfcfcf;
+  font-size: 12px;
+}
+
+.adjust-preset-row select {
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+}
+
+.adjust-preset-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.adjust-preset-actions button,
+.adjust-copy-button {
+  min-width: 0;
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 8px;
+}
+
+.adjust-copy-button {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.adjust-preset-status {
+  margin: 8px 0 0;
+  color: #9a9a9a;
+  font-size: 11px;
+}
+
+.adjust-histogram-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.adjust-histogram-header strong {
+  color: #f0f0f0;
+  font-size: 12px;
+}
+
+.adjust-histogram-header span,
+.histogram-scale {
+  color: #888888;
+  font-size: 11px;
+}
+
+.histogram-canvas {
+  display: block;
+  width: 100%;
+  height: 92px;
+  isolation: isolate;
+  border: 1px solid #242424;
+  background:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    #050505;
+  background-size: 25% 25%;
+}
+
+.histogram-empty {
+  display: grid;
+  place-items: center;
+  min-height: 92px;
+  border: 1px solid #242424;
+  color: #777777;
+  background: #080808;
+  font-size: 12px;
+}
+
+.histogram-grid {
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 1;
+}
+
+.histogram-bars {
+  opacity: 0.46;
+  mix-blend-mode: screen;
+  mix-blend-mode: plus-lighter;
+}
+
+.histogram-bars rect {
+  stroke: none;
+}
+
+.histogram-outline {
+  fill: none;
+  stroke-width: 0.85;
+  opacity: 0.94;
+  vector-effect: non-scaling-stroke;
+  mix-blend-mode: screen;
+  mix-blend-mode: plus-lighter;
+}
+
+.histogram-bars.histogram-red {
+  fill: rgb(255, 0, 0);
+}
+
+.histogram-bars.histogram-green {
+  fill: rgb(0, 255, 0);
+}
+
+.histogram-bars.histogram-blue {
+  fill: rgb(0, 0, 255);
+}
+
+.histogram-outline.histogram-red {
+  fill: none;
+  stroke: rgb(255, 58, 58);
+}
+
+.histogram-outline.histogram-green {
+  fill: none;
+  stroke: rgb(72, 255, 100);
+}
+
+.histogram-outline.histogram-blue {
+  fill: none;
+  stroke: rgb(82, 132, 255);
+}
+
+.histogram-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+}
+
+.adjust-group {
+  margin: 12px 0;
+  padding: 10px 0 2px;
+  border-top: 1px solid #2a2a2a;
+}
+
+.adjust-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.adjust-group-header span {
+  color: #e0e0e0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.adjust-group-header button {
+  width: 28px;
+  min-height: 26px;
+  display: inline-grid;
+  place-items: center;
+}
+
+.adjust-slider {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 78px;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  color: #cfcfcf;
+  font-size: 12px;
+}
+
+.adjust-slider input[type="range"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: #7aa4c6;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.adjust-slider input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #5f8bab, #d9d9d9);
+}
+
+.adjust-slider input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #5f8bab, #d9d9d9);
+}
+
+.adjust-slider input[type="range"]::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  border: 0;
+  border-radius: 50%;
+  background: #7aa4c6;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.adjust-slider input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: #7aa4c6;
+  cursor: pointer;
+}
+
+.adjust-number {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.adjust-number em {
+  color: #888888;
+  font-size: 11px;
+  font-style: normal;
+}
+
+.adjust-slider input[type="number"] {
+  width: 58px;
+  height: 28px;
+  padding: 0 6px;
+}
+
+.curve-editor {
+  margin-top: 16px;
+}
+
+.curve-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.curve-tabs button {
+  min-height: 30px;
+  color: #a8a8a8;
+  background: #1f1f1f;
+}
+
+.curve-tabs button.active {
+  color: #f0f0f0;
+  background: #333333;
+}
+
+.curve-canvas {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 1px solid #373737;
+  background:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    #101010;
+  background-size: 25% 25%;
+  touch-action: none;
+}
+
+.curve-reference {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 1;
+}
+
+.curve-line {
+  fill: none;
+  stroke: #d6d6d6;
+  stroke-width: 2;
+}
+
+.curve-point {
+  fill: #f2f2f2;
+  stroke: #111111;
+  stroke-width: 1;
+  cursor: grab;
+}
+
+.curve-point.locked {
+  fill: #9a9a9a;
+  cursor: default;
+}

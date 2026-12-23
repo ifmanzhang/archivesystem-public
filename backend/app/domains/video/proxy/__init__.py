@@ -1,0 +1,1 @@
+"""Video proxy domain package."""

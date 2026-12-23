@@ -1,0 +1,38 @@
+.asset-grid-viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 0;
+}
+
+.asset-grid-scrollarea {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+}
+
+.library-stage.media-stage > .asset-grid-viewport,
+.library-stage.media-stage > .loupe-backdrop,
+.library-stage.media-stage > .video-loupe {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.library-stage.media-stage > .loupe-backdrop {
+  height: auto;
+  max-height: none;
+}
+
+.asset-grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: grid;
+  align-content: start;
+  gap: 1px;
+  width: 100%;
+  min-width: 0;
+}

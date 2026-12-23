@@ -1,0 +1,36 @@
+.status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  align-content: flex-start;
+  gap: 7px;
+  min-height: 28px;
+  max-height: 58px;
+  padding: 5px 14px;
+  overflow: hidden;
+  border-bottom: 0;
+}
+
+.library-topbar .status-strip {
+  display: none;
+}
+
+.status-strip span {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 5px;
+  min-height: 24px;
+  max-height: 24px;
+  padding: 0 8px;
+  border: 1px solid #303030;
+  border-radius: 0;
+  background: #151515;
+  color: #b0b0b0;
+  font-size: 12px;
+}
+
+.status-dot {
+  fill: #d0d0d0;
+  color: #d0d0d0;
+}

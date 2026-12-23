@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ArchiveSystem",
+  "version": "0.1.0",
+  "identifier": "local.archivesystem.desktop",
+  "build": {
+    "beforeDevCommand": {
+      "cwd": "..",
+      "script": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts\\windows\\tauri_before_dev.ps1",
+      "wait": false
+    },
+    "beforeBuildCommand": {
+      "cwd": "../frontend",
+      "script": "npm run build"
+    },
+    "devUrl": "http://127.0.0.1:5173",
+    "frontendDist": "../frontend/dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "ArchiveSystem",
+        "label": "main",
+        "width": 1440,
+        "height": 940,
+        "minWidth": 1120,
+        "minHeight": 720,
+        "resizable": true,
+        "fullscreen": false,
+        "center": true,
+        "visible": false,
+        "backgroundColor": "#0f1113"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: blob: http://127.0.0.1:8000 http://127.0.0.1:8001; connect-src 'self' http://127.0.0.1:8000 http://127.0.0.1:8001; style-src 'self' 'unsafe-inline'"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "targets": "all"
+  }
+}

@@ -1,0 +1,55 @@
+.video-loupe {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #000000;
+}
+
+.video-loupe-stage {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 54px 18px 118px;
+  box-sizing: border-box;
+}
+
+.native-player-host {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: #000000;
+  border: 1px solid #20282a;
+}
+
+.unsupported-codec {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #f0d0c4;
+  background: #0b0b0b;
+  border: 1px solid #444444;
+  text-align: center;
+  padding: 24px;
+}
+
+.native-player-diagnostics {
+  position: absolute;
+  right: 18px;
+  bottom: 126px;
+  z-index: 4;
+  display: grid;
+  gap: 3px;
+  min-width: 220px;
+  max-width: 320px;
+  padding: 10px;
+  border: 1px solid #2c3438;
+  background: rgba(10, 12, 13, 0.78);
+  color: #bdbdbd;
+  font-size: 11px;
+  pointer-events: none;
+}
+

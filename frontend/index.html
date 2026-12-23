@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self' http://127.0.0.1:8000 http://127.0.0.1:8001; img-src 'self' http://127.0.0.1:8000 http://127.0.0.1:8001 data: blob:; media-src 'self' http://127.0.0.1:8000 http://127.0.0.1:8001 blob:; style-src 'self' 'unsafe-inline'; script-src 'self';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ArchiveSystem</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        background: #0f1113;
+      }
+
+      html,
+      body,
+      #root {
+        margin: 0;
+        min-width: 980px;
+        min-height: 100vh;
+        background: #0f1113;
+        color: #e8ecea;
+      }
+
+      body {
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

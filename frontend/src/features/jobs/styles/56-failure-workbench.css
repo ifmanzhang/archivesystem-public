@@ -1,0 +1,242 @@
+.failure-workbench {
+  display: grid;
+  min-height: 0;
+  gap: 12px;
+}
+
+.failure-toolbar,
+.failure-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.failure-toolbar > div,
+.failure-detail-head > div:first-child {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.failure-toolbar strong,
+.failure-detail-head strong {
+  color: #f0f0f0;
+  font-size: 14px;
+}
+
+.failure-toolbar span,
+.failure-detail-head span {
+  min-width: 0;
+  overflow: hidden;
+  color: #9a9a9a;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.failure-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  min-height: 0;
+  border: 1px solid #303030;
+}
+
+.failure-job-list {
+  display: grid;
+  align-content: start;
+  min-height: 420px;
+  max-height: 64vh;
+  overflow: auto;
+  border-right: 1px solid #303030;
+  background: #151515;
+}
+
+.failure-job-row {
+  display: grid;
+  width: 100%;
+  gap: 4px;
+  padding: 10px;
+  border: 0;
+  border-bottom: 1px solid #282828;
+  border-radius: 0;
+  background: transparent;
+  color: #cfcfcf;
+  text-align: left;
+}
+
+.failure-job-row:hover,
+.failure-job-row.active {
+  background: #202020;
+}
+
+.failure-job-row strong {
+  color: #f0f0f0;
+  font-size: 13px;
+}
+
+.failure-job-row span {
+  overflow: hidden;
+  color: #999;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.failure-detail {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  min-height: 420px;
+  gap: 12px;
+  padding: 12px;
+  background: #181818;
+}
+
+.failure-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.failure-actions button,
+.failure-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.failure-buckets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.failure-bucket {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid #343434;
+  background: #1d1d1d;
+}
+
+.failure-bucket svg {
+  color: #e3b341;
+}
+
+.failure-bucket strong {
+  min-width: 0;
+  overflow: hidden;
+  color: #e8e8e8;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.failure-bucket span {
+  color: #f2f2f2;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.failure-bucket small {
+  grid-column: 2 / 4;
+  color: #9a9a9a;
+  font-size: 11px;
+}
+
+.failure-item-table {
+  display: grid;
+  min-width: 0;
+  overflow: auto;
+  border: 1px solid #303030;
+}
+
+.failure-item-head,
+.failure-item-row {
+  display: grid;
+  grid-template-columns: 34px 92px minmax(160px, 1.3fr) minmax(120px, 0.7fr) minmax(180px, 1fr);
+  min-width: 760px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-bottom: 1px solid #282828;
+}
+
+.failure-item-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #202020;
+  color: #bdbdbd;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.failure-item-row {
+  background: #171717;
+  color: #d0d0d0;
+  font-size: 12px;
+}
+
+.failure-item-row:hover {
+  background: #202020;
+}
+
+.failure-item-row span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.failure-item-row input {
+  width: 16px;
+  height: 16px;
+}
+
+.failure-empty {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  padding: 24px;
+  color: #9a9a9a;
+  text-align: center;
+}
+
+.failure-empty.inline {
+  padding: 16px;
+}
+
+.failure-empty.large {
+  min-height: 320px;
+}
+
+.failure-empty svg {
+  color: #75b987;
+}
+
+@media (max-width: 900px) {
+  .failure-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .failure-job-list {
+    min-height: 0;
+    max-height: 220px;
+    border-right: 0;
+    border-bottom: 1px solid #303030;
+  }
+
+  .failure-detail-head {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .failure-actions {
+    justify-content: flex-start;
+  }
+}

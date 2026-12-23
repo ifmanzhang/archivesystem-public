@@ -1,0 +1,2 @@
+"""ExifTool infrastructure package."""
+

@@ -1,0 +1,1 @@
+"""Video diagnostic domain package."""

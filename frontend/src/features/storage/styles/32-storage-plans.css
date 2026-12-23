@@ -1,0 +1,131 @@
+.storage-right-summary {
+  min-height: 0;
+  overflow: auto;
+}
+
+.storage-right-card {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid #303030;
+  background: #101010;
+}
+
+.storage-plan-head span,
+.storage-plan-head p,
+.storage-right-card p,
+.storage-right-metrics span,
+.storage-right-type-list span,
+.storage-right-type-list strong {
+  color: #a8a8a8;
+  font-size: 12px;
+}
+
+.storage-plan-head,
+.storage-plan-head > div,
+.archive-export-panel,
+.archive-export-panel > section,
+.archive-export-panel .storage-health-panel p {
+  min-width: 0;
+}
+
+.storage-plan-head p,
+.storage-right-card p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.archive-export-panel .storage-health-panel p {
+  overflow-wrap: anywhere;
+}
+
+.archive-export-panel .storage-actions {
+  min-width: 0;
+}
+
+.storage-right-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.storage-right-metrics > div {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  padding: 7px 8px;
+  border: 1px solid #303030;
+  background: #151515;
+}
+
+.storage-right-metrics strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.storage-right-type-list {
+  display: grid;
+  gap: 1px;
+  border: 1px solid #303030;
+  background: #151515;
+}
+
+.storage-right-type-list > div {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 7px 8px;
+  border-bottom: 1px solid #272727;
+}
+
+.storage-right-type-list > div:last-child {
+  border-bottom: 0;
+}
+
+.storage-right-type-list span,
+.storage-right-type-list strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.storage-model-card > span,
+.storage-model-card div span {
+  color: #a8a8a8;
+  font-size: 12px;
+}
+
+.storage-model-card {
+  gap: 7px;
+}
+
+.storage-model-card.selected {
+  border-color: #6b5b4d;
+  background: #141210;
+}
+
+.storage-model-card.disabled {
+  opacity: 0.72;
+}
+
+.storage-model-card > strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.storage-model-card > div {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  padding-top: 7px;
+  border-top: 1px solid #272727;
+}
+
+.storage-model-card div strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}

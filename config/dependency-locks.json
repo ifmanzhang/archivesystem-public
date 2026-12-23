@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "target": {
+    "operating_system": "windows",
+    "architecture": "x86_64",
+    "conda_platform": "win-64",
+    "python_implementation": "CPython",
+    "python_version": "3.12.13"
+  },
+  "generators": {
+    "conda-lock": {
+      "version": "4.0.2",
+      "lock_command": "conda-lock lock --file environment.yml --platform win-64 --kind lock --lockfile conda-lock.yml --without-cuda --conda conda",
+      "render_command": "conda-lock render --kind explicit --platform win-64 --filename-template conda-{platform}.lock conda-lock.yml"
+    },
+    "pip-tools": {
+      "version": "7.5.3",
+      "wheelhouse_command": "python -m pip download --no-deps --only-binary=:all: --index-url https://download.pytorch.org/whl/cu128 --dest .codex_tmp/dependency-wheelhouse torch==2.11.0+cu128 torchvision==0.26.0+cu128",
+      "runtime_command": "pip-compile --generate-hashes --resolver=backtracking --strip-extras --index-url https://pypi.org/simple --find-links .codex_tmp/dependency-wheelhouse --no-emit-find-links --pip-args=--only-binary=:all: --unsafe-package pip --unsafe-package setuptools --unsafe-package wheel --unsafe-package packaging --output-file backend/requirements-windows.lock.txt backend/requirements-windows.in",
+      "dev_command": "pip-compile --generate-hashes --resolver=backtracking --strip-extras --index-url https://pypi.org/simple --find-links .codex_tmp/dependency-wheelhouse --no-emit-find-links --pip-args=--only-binary=:all: --unsafe-package pip --unsafe-package setuptools --unsafe-package wheel --unsafe-package packaging --output-file backend/requirements-dev-windows.lock.txt backend/requirements-dev-windows.in"
+    }
+  },
+  "ownership": {
+    "conda": [
+      "python",
+      "nodejs",
+      "pip",
+      "setuptools",
+      "wheel",
+      "packaging",
+      "tzdata",
+      "ffmpeg",
+      "exiftool"
+    ],
+    "pip_cuda_index": "https://download.pytorch.org/whl/cu128",
+    "pip_replaces_conda": [
+      "tzdata"
+    ],
+    "pip_profiles": {
+      "runtime": "backend/requirements-windows.lock.txt",
+      "dev": "backend/requirements-dev-windows.lock.txt"
+    }
+  },
+  "sources": {
+    "environment.yml": "4bc2eae9e29d62a177e9db1d3bd78a968b40422bb0169500ef4ef1566842f613",
+    "backend/requirements.txt": "c9537b4ce3f6ccfe7447e802341eaf234e9299821d841e1cbfe2fbd2a858608c",
+    "backend/requirements-dev.txt": "c765dd2194f3f2982d87fc84728177a13448d56cbb719df32b75b772a72a3d07",
+    "backend/requirements-windows.in": "9cc666af06fad64dadc597560eb2f5235fb4f2c26e91577e2fc5f27c8dd5d55a",
+    "backend/requirements-dev-windows.in": "cc5f70d4916ab900b6db41219d34db7f9d7df074f1ce30c3a4df47d996a36b12"
+  },
+  "locks": {
+    "conda-lock.yml": "95f2bb58b08f28cdf5f093975f87f7878e77a1922910f40ac2cd1450a9da8cf7",
+    "conda-win-64.lock": "e399954efdedebb8d65ad3d83d60db9e2070bb7ccf92941ad960325303a409d2",
+    "backend/requirements-windows.lock.txt": "650f07d4b5054f07e76726d021027bd80e03f8278e7b882479e585dbebd8cb89",
+    "backend/requirements-dev-windows.lock.txt": "b129ef93aca84d55f98f69963884e7b4c7c4b154a2789edeafce3396c0784bc5"
+  }
+}

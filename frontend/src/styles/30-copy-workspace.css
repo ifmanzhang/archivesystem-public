@@ -1,0 +1,300 @@
+.copy-workspace {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 8px;
+  overflow: hidden;
+}
+
+.copy-header,
+.copy-progress-card {
+  border: 1px solid #303030;
+  border-radius: 0;
+  background: #151515;
+}
+
+.copy-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+}
+
+.copy-algorithm-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #b0b0b0;
+  font-size: 12px;
+}
+
+.copy-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.copy-main-layout {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) 260px;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.copy-location-panel,
+.copy-side-panel {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 8px;
+  padding: 10px;
+  overflow: hidden;
+  border: 1px solid #303030;
+  background: #111111;
+}
+
+.copy-location-panel {
+  grid-template-rows: auto auto auto auto;
+  height: 100%;
+  cursor: default;
+}
+
+.copy-location-head,
+.copy-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.copy-location-panel p,
+.copy-side-panel p {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #d8d8d8;
+  font-size: 12px;
+}
+
+.copy-location-list {
+  min-height: 0;
+  max-height: 180px;
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.copy-location-list li {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid #303030;
+  background: #1a1a1a;
+}
+
+.copy-location-list span {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.copy-location-list strong,
+.copy-location-list small {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copy-location-panel dl,
+.copy-side-panel dl {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 7px;
+  margin: 0;
+  color: #b0b0b0;
+  font-size: 12px;
+}
+
+.copy-location-panel dd,
+.copy-side-panel dd {
+  margin: 0;
+  color: #d8d8d8;
+  overflow-wrap: anywhere;
+}
+
+.copy-location-panel > small {
+  align-self: end;
+  color: #969696;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.copy-job-detail {
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid #303030;
+  border-radius: 0;
+  background: #111111;
+  padding: 8px;
+}
+
+.copy-job-detail-full {
+  height: 100%;
+}
+
+.copy-job-list-inline {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(220px, 280px);
+  gap: 4px;
+  margin-bottom: 8px;
+  overflow-x: auto;
+}
+
+.copy-job-button {
+  min-height: 44px;
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  text-align: left;
+}
+
+.copy-job-button.active {
+  border-color: #8a8a8a;
+  background: #242424;
+}
+
+.copy-job-button strong,
+.copy-job-button span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copy-job-button span {
+  color: #a0a0a0;
+  font-size: 12px;
+}
+
+.copy-progress-card {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+}
+
+.copy-progress-card strong,
+.copy-progress-card span {
+  display: block;
+}
+
+.copy-progress-card > div:first-child span {
+  color: #a0a0a0;
+  font-size: 12px;
+}
+
+.copy-progress-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 0;
+  background: #2a2a2a;
+}
+
+.copy-progress-bar span {
+  display: block;
+  height: 100%;
+}
+
+.copy-progress-copy span {
+  background: #36a766;
+}
+
+.copy-progress-verify span {
+  background: #3d8bd8;
+}
+
+.copy-progress-card.has-copy-errors .copy-progress-bar span {
+  background: #d64b43;
+}
+
+.copy-progress-pair {
+  display: grid;
+  gap: 7px;
+}
+
+.copy-progress-pair label {
+  display: grid;
+  gap: 4px;
+  color: #b0b0b0;
+  font-size: 12px;
+}
+
+.copy-progress-bar:not(.copy-progress-copy):not(.copy-progress-verify) span {
+  background: #bdbdbd;
+}
+
+.copy-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #b5c0bc;
+  font-size: 12px;
+}
+
+.copy-items-table {
+  display: grid;
+  gap: 1px;
+  margin-top: 12px;
+  min-width: 720px;
+}
+
+.copy-items-head,
+.copy-item-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 110px 90px minmax(120px, 1fr);
+  gap: 10px;
+  align-items: center;
+  min-height: 34px;
+  padding: 7px 9px;
+}
+
+.copy-items-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  color: #a0a0a0;
+  font-size: 12px;
+  background: #111111;
+  border-bottom: 1px solid #303030;
+}
+
+.copy-item-row {
+  color: #d8d8d8;
+  font-size: 12px;
+  background: #171717;
+}
+
+.copy-item-row.critical {
+  color: #ffb8ae;
+  background: #1f1f1f;
+}
+
+.copy-item-row span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,33 @@
+.video-proxy-cache-warning {
+  position: fixed;
+  z-index: 180;
+  top: 72px;
+  left: 50%;
+  width: min(760px, calc(100vw - 48px));
+  min-height: 48px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 10px;
+  transform: translateX(-50%);
+  border: 1px solid #80623a;
+  background: #1b1915;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
+  color: #f0d7aa;
+}
+
+.video-proxy-cache-warning strong,
+.video-proxy-cache-warning span {
+  display: block;
+}
+
+.video-proxy-cache-warning span {
+  color: #c9b58f;
+  font-size: 12px;
+}
+
+.video-proxy-cache-warning .icon-button {
+  min-width: 34px;
+  padding: 0;
+}

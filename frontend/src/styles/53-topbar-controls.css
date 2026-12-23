@@ -1,0 +1,248 @@
+.top-module-switch {
+  position: static;
+  transform: none;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 24px;
+  color: #64706c;
+  font-size: 18px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.top-surface-switch {
+  min-width: 0;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid #323737;
+  background: #151818;
+  overflow: hidden;
+}
+
+.top-module-switch button {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #a0a0a0;
+  font: inherit;
+}
+
+.top-module-switch button:hover,
+.top-module-switch button:focus-visible,
+.top-module-switch button.active {
+  color: #e5e5e5;
+  background: transparent;
+}
+
+.top-surface-switch button {
+  min-height: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: #a8b0ad;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.top-surface-switch button:hover,
+.top-surface-switch button:focus-visible {
+  color: #f0f3ef;
+  background: #202424;
+}
+
+.top-surface-switch button.active {
+  color: #f5f7f1;
+  background: #2b3030;
+}
+
+.toolbar {
+  justify-self: end;
+  width: auto;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  min-width: 0;
+  overflow: visible;
+  flex-wrap: wrap;
+}
+
+.library-browse-toolbar {
+  margin-left: auto;
+}
+
+.top-primary-tools {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  overflow: hidden;
+}
+
+.search-field {
+  flex: 0 1 220px;
+  width: clamp(160px, 18vw, 240px);
+  min-width: 150px;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding-left: 7px;
+  border: 1px solid #3a3a3a;
+  border-radius: 0;
+  background: #151515;
+  color: #b0b0b0;
+}
+
+.search-icon-button {
+  width: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #b0b0b0;
+}
+
+.search-icon-button:hover,
+.search-icon-button:focus-visible {
+  background: transparent;
+  color: #e5e5e5;
+}
+
+.search-field input {
+  border: 0;
+  background: transparent;
+}
+
+.saved-view-toolbar {
+  flex: 0 1 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.saved-view-toolbar button {
+  min-width: 0;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 7px;
+}
+
+.saved-view-toolbar button span {
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cluster-toolbar-group,
+.cluster-vector-hint {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+}
+
+.cluster-toolbar-button {
+  min-width: 0;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 8px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.cluster-toolbar-group span,
+.cluster-vector-hint {
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  border: 1px solid #5b4b22;
+  color: #e9c46a;
+  background: #191713;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.retain-control,
+.columns-control,
+.sort-control {
+  display: grid;
+  grid-template-columns: auto 82px 46px;
+  align-items: center;
+  gap: 7px;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #b0b0b0;
+  font-size: 12px;
+  flex: 0 0 auto;
+}
+
+.top-primary-tools .retain-control,
+.top-primary-tools .columns-control {
+  grid-template-columns: auto minmax(52px, 82px) 46px;
+}
+
+.columns-control {
+  grid-template-columns: auto 82px 42px;
+}
+
+.sort-control {
+  grid-template-columns: auto auto auto;
+}
+
+.sort-control select,
+.sort-control button {
+  min-height: 24px;
+  padding: 0 7px;
+}
+
+.sort-control select {
+  width: 136px;
+  min-width: 136px;
+}
+
+.sort-control button {
+  width: 80px;
+  min-width: 80px;
+}
+
+.sort-control button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.grid-controls-row {
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+  overflow: hidden;
+}

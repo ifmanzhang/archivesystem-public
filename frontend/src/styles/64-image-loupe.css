@@ -1,0 +1,214 @@
+.loupe-backdrop {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  contain: layout paint size;
+  background: #000000;
+}
+
+.loupe-topbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  min-height: 48px;
+  max-height: min(30vh, 180px);
+  overflow: auto;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(10, 12, 14, 0.94);
+}
+
+.loupe-body {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.loupe-title-block {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.loupe-topbar span {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #969696;
+  font-size: 12px;
+}
+
+.loupe-topbar strong {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  white-space: normal;
+  word-break: break-word;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.loupe-zoom-control {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #b8b8b8;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.loupe-zoom-control span {
+  color: #b8b8b8;
+}
+
+.loupe-compare-toggle {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  margin-left: auto;
+  color: #b8b8b8;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.loupe-compare-toggle input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+}
+
+.loupe-compare-toggle span {
+  color: #b8b8b8;
+}
+
+.loupe-zoom-control select {
+  width: 84px;
+  height: 28px;
+  padding: 0 6px;
+}
+
+.loupe-topbar > button {
+  flex: 0 0 auto;
+}
+
+.loupe-stage {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: stretch;
+  padding: 0 52px;
+}
+
+.loupe-image-wrap.compare {
+  display: block;
+}
+
+.loupe-compare-wrap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.loupe-compare-pane {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid #222222;
+  background: #000000;
+}
+
+.loupe-compare-label {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 3px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f1f1f1;
+  background: rgba(0, 0, 0, 0.58);
+  font-size: 12px;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.loupe-panel-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid #303030;
+  margin-bottom: 12px;
+}
+
+.loupe-panel-tabs button {
+  min-height: 38px;
+  border-width: 0 1px 0 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #a8a8a8;
+  background: #181818;
+}
+
+.loupe-panel-tabs button:last-child {
+  border-right: 0;
+}
+
+.loupe-panel-tabs button.active {
+  color: #f1f1f1;
+  background: #242424;
+}
+
+.loupe-info-panel {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px;
+}
+
+.loupe-info-panel > strong {
+  display: block;
+  overflow-wrap: anywhere;
+  margin-bottom: 12px;
+  color: #f0f0f0;
+}
+
+.loupe-status {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 12px;
+  border-top: 1px solid #2a2a2a;
+  color: #b0b0b0;
+  font-size: 12px;
+  background: rgba(12, 12, 12, 0.96);
+}

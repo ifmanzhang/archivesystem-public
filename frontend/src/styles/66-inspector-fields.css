@@ -1,0 +1,54 @@
+.metadata-list {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 4px 8px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.metadata-list dt {
+  color: #969696;
+}
+
+.metadata-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.exif-card {
+  display: grid;
+  gap: 3px;
+  padding: 7px;
+  border: 1px solid #303030;
+  border-radius: 0;
+  background: #1c1c1c;
+  font-size: 12px;
+}
+
+.exif-card span {
+  color: #b0b0b0;
+}
+
+.embedding-card {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 7px;
+  border: 1px solid #303030;
+  border-radius: 0;
+  background: #1c1c1c;
+  font-size: 12px;
+}
+
+.embedding-card.indexed {
+  color: #e0e0e0;
+}
+
+.embedding-card.missing {
+  color: #c7b8a2;
+}
+
+.inspector-similar-button {
+  width: 100%;
+}

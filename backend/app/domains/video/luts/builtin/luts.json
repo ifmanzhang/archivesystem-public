@@ -1,0 +1,36 @@
+{
+  "rules": [
+    {
+      "name": "Sony S-Log3 S-Gamut3.Cine to s709 V200",
+      "vendor": "Sony",
+      "file": "sony/slog3_sgamut3cine_to_s709_v200.cube",
+      "priority": 120,
+      "all": [
+        ["sony"],
+        ["s-log3", "slog3", "s log3"],
+        ["s-gamut3.cine", "sgamut3cine", "s-gamut3-cine", "s gamut3 cine"]
+      ]
+    },
+    {
+      "name": "DJI Mavic 4 Pro D-Log M to Rec.709 V1",
+      "vendor": "DJI",
+      "file": "dji/mavic4pro_dlog_m_to_rec709_v1.cube",
+      "priority": 120,
+      "all": [
+        ["dji"],
+        ["mavic 4 pro", "mavic4pro", "wa341"],
+        ["d-log m", "dlog-m", "dlogm", "d log m"]
+      ]
+    },
+    {
+      "name": "DJI D-Log M to Rec.709",
+      "vendor": "DJI",
+      "file": "dji/dlog_m_to_rec709.cube",
+      "priority": 80,
+      "all": [
+        ["dji"],
+        ["d-log m", "dlog-m", "dlogm", "d log m"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+"""Video stage domain package."""

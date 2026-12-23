@@ -1,0 +1,11 @@
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+-r requirements.txt
+
+# CUDA runtime ownership is explicit for the only supported Python target.
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+
+# Conda supplies bootstrap timezone files; this PyPI distribution replaces its
+# package record so pandas can resolve tzdata metadata on Windows.
+tzdata==2025.3

@@ -1,0 +1,47 @@
+* text=auto
+
+.env* text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+
+*.c text eol=lf
+*.cpp text eol=lf
+*.cu text eol=lf
+*.cuh text eol=lf
+*.h text eol=lf
+*.hpp text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.in text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.lock text eol=lf
+*.md text eol=lf
+*.mjs text eol=lf
+*.py text eol=lf
+*.rs text eol=lf
+*.toml text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.txt text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+
+*.ps1 text eol=crlf
+
+*.cube text eol=lf
+
+*.db binary
+*.sqlite binary
+*.sqlite3 binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.ico binary
+*.mp4 binary
+*.mov binary
+*.dll binary
+*.exe binary
+*.onnx binary
+*.pt binary

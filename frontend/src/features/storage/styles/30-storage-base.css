@@ -1,0 +1,373 @@
+.storage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid #303030;
+  border-radius: 0;
+  background: #151515;
+}
+
+.storage-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.storage-workspace {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  gap: 12px;
+  overflow: hidden;
+}
+
+.storage-content,
+.storage-scroll-panel {
+  min-width: 0;
+  min-height: 0;
+}
+
+.storage-content {
+  display: grid;
+  overflow: hidden;
+}
+
+.storage-scroll-panel {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.storage-tabs {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(88px, max-content);
+  justify-self: start;
+  border: 1px solid #303030;
+  background: #101010;
+}
+
+.storage-tabs button {
+  min-height: 34px;
+  border: 0;
+  border-right: 1px solid #303030;
+  background: transparent;
+  color: #a8a8a8;
+}
+
+.storage-tabs button:last-child {
+  border-right: 0;
+}
+
+.storage-tabs button.active {
+  color: #f0f0f0;
+  background: #242424;
+}
+
+.storage-controls {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) minmax(220px, 1fr);
+  gap: 10px;
+}
+
+.storage-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.storage-summary-card,
+.storage-health-panel,
+.storage-cleanup-panel,
+.cleanup-plan-card,
+.diagnostic-status-panel,
+.diagnostic-actions-panel,
+.diagnostic-category,
+.diagnostic-report-path {
+  border: 1px solid #303030;
+  border-radius: 0;
+  background: #151515;
+}
+
+.storage-summary-card,
+.storage-health-panel,
+.storage-cleanup-panel,
+.cleanup-plan-card {
+  min-width: 0;
+}
+
+.storage-summary-card {
+  display: grid;
+  gap: 5px;
+  padding: 12px;
+}
+
+.storage-summary-card span,
+.storage-summary-card small {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #a0a0a0;
+  font-size: 12px;
+}
+
+.storage-summary-card strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 22px;
+}
+
+.storage-cleanup-panel {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+}
+
+.storage-health-panel {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+}
+
+.storage-health-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+}
+
+.storage-health-grid span {
+  min-width: 0;
+  border: 1px solid #252c30;
+  background: #101010;
+  padding: 7px 8px;
+  color: #c4c4c4;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.cleanup-type-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.storage-cleanup-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid #3a3a3a;
+  border-radius: 0;
+  background: #101010;
+}
+
+.storage-cleanup-option input {
+  min-height: auto;
+}
+
+.cleanup-plan-card {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+}
+
+.plan-card-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.plan-card-header span {
+  color: #a8a8a8;
+  font-size: 12px;
+}
+
+.plan-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 8px;
+}
+
+.plan-summary-item {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid #303030;
+  background: #101010;
+}
+
+.plan-summary-item span {
+  color: #a0a0a0;
+  font-size: 12px;
+}
+
+.plan-summary-item strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.plan-review-details {
+  display: grid;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.plan-review-section {
+  display: grid;
+  gap: 8px;
+}
+
+.plan-review-section header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.plan-review-section header span {
+  color: #969696;
+  font-size: 12px;
+}
+
+.plan-review-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #303030;
+  table-layout: fixed;
+  background: #101010;
+}
+
+.plan-review-table th,
+.plan-review-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #272727;
+  overflow-wrap: anywhere;
+  text-align: left;
+  vertical-align: top;
+  font-size: 12px;
+}
+
+.plan-review-table th {
+  color: #a0a0a0;
+  background: #181818;
+  font-weight: 600;
+}
+
+.plan-review-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.plan-scope-table {
+  display: grid;
+  border: 1px solid #303030;
+  background: #101010;
+}
+
+.plan-scope-row {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(120px, 150px) minmax(0, 1fr) minmax(130px, 170px) minmax(120px, auto);
+  gap: 10px;
+  align-items: center;
+  padding: 8px 10px;
+  border-bottom: 1px solid #272727;
+}
+
+.plan-scope-row:last-child {
+  border-bottom: 0;
+}
+
+.plan-scope-head {
+  color: #a0a0a0;
+  background: #181818;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.plan-scope-kind,
+.plan-scope-status,
+.plan-scope-count,
+.plan-scope-more,
+.plan-sample-details,
+.plan-sample-block span,
+.plan-sample-block li,
+.plan-safety-notes li {
+  color: #a8a8a8;
+  font-size: 12px;
+}
+
+.plan-scope-target {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.plan-scope-target strong,
+.plan-scope-target small,
+.plan-scope-count {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.plan-scope-target small {
+  color: #969696;
+  font-size: 12px;
+}
+
+.plan-scope-count {
+  justify-self: end;
+}
+
+.plan-scope-more {
+  padding: 8px 10px;
+}
+
+.plan-sample-details {
+  margin-top: 2px;
+}
+
+.plan-sample-details summary {
+  cursor: pointer;
+  color: #d8d8d8;
+}
+
+.plan-sample-block {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.plan-sample-block ul,
+.plan-safety-notes {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plan-sample-block li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: Consolas, "Liberation Mono", monospace;
+}
+
+.plan-safety-notes li {
+  padding: 7px 8px;
+  border-left: 2px solid #5f6d75;
+  background: #101010;
+  line-height: 1.45;
+}

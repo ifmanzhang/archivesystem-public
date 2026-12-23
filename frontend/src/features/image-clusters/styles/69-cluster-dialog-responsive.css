@@ -1,0 +1,64 @@
+.cluster-decision-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.58);
+}
+
+.cluster-decision-dialog {
+  width: min(520px, calc(100vw - 40px));
+  min-width: 0;
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #555;
+  background: #171717;
+  box-shadow: 0 18px 70px rgba(0, 0, 0, 0.45);
+}
+
+.cluster-decision-dialog strong {
+  font-size: 18px;
+}
+
+.cluster-decision-dialog .muted {
+  margin: 6px 0 0;
+  color: #a0a0a0;
+  line-height: 1.5;
+}
+
+.cluster-decision-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.cluster-decision-actions button {
+  min-height: 30px;
+}
+
+@keyframes cluster-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1180px) {
+  .cluster-graph-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .cluster-graph-actions {
+    justify-content: flex-start;
+  }
+
+  .cluster-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

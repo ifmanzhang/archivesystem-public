@@ -1,0 +1,232 @@
+.lightroom-shell {
+  --left-rail-width: 300px;
+  --right-rail-width: 330px;
+  --filmstrip-height: 90px;
+  --top-rail-height: 96px;
+  --bottom-rail-height: 90px;
+  display: grid;
+  grid-template-columns: var(--left-rail-width) minmax(0, 1fr) var(--right-rail-width);
+  grid-template-rows: var(--top-rail-height) minmax(0, 1fr) var(--bottom-rail-height);
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  min-height: 0;
+  background: #000;
+}
+
+.lightroom-shell.left-collapsed {
+  grid-template-columns: 10px minmax(0, 1fr) var(--right-rail-width);
+}
+
+.lightroom-shell.right-collapsed {
+  grid-template-columns: var(--left-rail-width) minmax(0, 1fr) 10px;
+}
+
+.lightroom-shell.left-collapsed.right-collapsed {
+  grid-template-columns: 10px minmax(0, 1fr) 10px;
+}
+
+.lightroom-shell.copy-mode {
+  grid-template-columns: var(--left-rail-width) minmax(0, 1fr) var(--right-rail-width);
+}
+
+.lightroom-shell.copy-mode.left-collapsed {
+  grid-template-columns: 10px minmax(0, 1fr) var(--right-rail-width);
+}
+
+.lightroom-shell.copy-mode.right-collapsed {
+  grid-template-columns: var(--left-rail-width) minmax(0, 1fr) 10px;
+}
+
+.lightroom-shell.copy-mode.left-collapsed.right-collapsed {
+  grid-template-columns: 10px minmax(0, 1fr) 10px;
+}
+
+.lightroom-shell.cluster-workspace-mode {
+  grid-template-columns: 0 minmax(0, 1fr) 0;
+  grid-template-rows: var(--top-rail-height) minmax(0, 1fr) 0;
+}
+
+.lightroom-shell.cluster-workspace-mode .left-rail,
+.lightroom-shell.cluster-workspace-mode .right-panel,
+.lightroom-shell.cluster-workspace-mode .filmstrip-shell {
+  display: none;
+}
+
+.lightroom-shell.cluster-workspace-mode .library-stage {
+  grid-column: 1 / -1;
+}
+
+.lightroom-shell.copy-mode .left-rail,
+.lightroom-shell.copy-mode .right-panel {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 10px;
+}
+
+.lightroom-shell.copy-mode .right-panel-content {
+  height: 100%;
+  align-content: start;
+}
+
+.left-rail,
+.right-panel {
+  grid-row: 2;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #151515;
+}
+
+.left-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+  border-right: 1px solid #303030;
+}
+
+.right-panel {
+  z-index: 2;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 10px;
+  border-left: 1px solid #303030;
+}
+
+.right-panel-content {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.lightroom-shell.left-collapsed .left-rail,
+.lightroom-shell.right-collapsed .right-panel {
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.lightroom-shell.left-collapsed .left-rail > :not(.rail-collapse-left),
+.right-panel.collapsed .right-panel-content {
+  display: none;
+}
+
+.collapse-strip {
+  position: absolute;
+  z-index: 8;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: #2a2a2a;
+}
+
+.collapse-strip:hover,
+.collapse-strip:focus-visible {
+  background: #8a8a8a;
+}
+
+.rail-collapse-left,
+.rail-collapse-right {
+  top: 0;
+  bottom: 0;
+  width: 10px;
+}
+
+.rail-collapse-left {
+  left: 0;
+  border-right: 1px solid #3a3a3a;
+}
+
+.rail-collapse-right {
+  right: 0;
+  border-left: 1px solid #3a3a3a;
+}
+
+.rail-resize-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 11;
+  width: 8px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: col-resize;
+}
+
+.rail-resize-left {
+  right: 0;
+}
+
+.rail-resize-right {
+  left: 0;
+}
+
+.rail-resize-handle:hover,
+.rail-resize-handle:focus-visible,
+body.rail-resizing .rail-resize-handle {
+  background: rgba(190, 190, 190, 0.32);
+}
+
+body.rail-resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+
+body.filmstrip-resizing {
+  cursor: ns-resize;
+  user-select: none;
+}
+
+.lightroom-shell.left-collapsed .rail-resize-left,
+.lightroom-shell.right-collapsed .rail-resize-right {
+  display: none;
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 4px;
+}
+
+.left-rail > .module-switch,
+.left-rail > .app-brand {
+  display: none;
+}
+
+.app-brand strong,
+.app-brand span {
+  display: block;
+}
+
+.app-brand span {
+  color: #969696;
+  font-size: 12px;
+}
+
+.module-switch {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.module-switch button {
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.module-switch button.active {
+  border-color: #8a8a8a;
+  background: #242424;
+  color: #f0f0f0;
+}

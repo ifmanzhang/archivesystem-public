@@ -1,0 +1,115 @@
+.empty-state {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  min-height: 320px;
+  color: #969696;
+}
+
+.error-banner {
+  padding: 9px 11px;
+  border: 1px solid #884a43;
+  border-radius: 0;
+  background: #1f1f1f;
+  color: #ffc4bc;
+  font-size: 13px;
+}
+
+.explorer-context-menu {
+  position: fixed;
+  z-index: 200;
+  min-width: 188px;
+  max-width: 280px;
+  border: 1px solid #4a4a4a;
+  background: #101010;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+  color: #e0e0e0;
+}
+
+.explorer-context-title {
+  padding: 7px 9px;
+  border-bottom: 1px solid #2d2d2d;
+  color: #9a9a9a;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.explorer-context-menu button {
+  width: 100%;
+  justify-content: flex-start;
+  min-height: 28px;
+  padding: 0 9px;
+  border: 0;
+  background: transparent;
+}
+
+.explorer-context-menu button:hover,
+.explorer-context-menu button:focus-visible {
+  background: #2a2a2a;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.modal {
+  width: min(660px, calc(100vw - 36px));
+  max-height: min(700px, calc(100vh - 36px));
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #3a3a3a;
+  border-radius: 0;
+  background: #1a1a1a;
+  box-shadow: 0 22px 80px rgba(0, 0, 0, 0.42);
+}
+
+.compact-modal {
+  grid-template-rows: auto auto auto auto;
+}
+
+.path-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid #303030;
+  border-radius: 0;
+  background: #151515;
+}
+
+.path-bar code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.directory-list {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.directory-choice {
+  justify-content: flex-start;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

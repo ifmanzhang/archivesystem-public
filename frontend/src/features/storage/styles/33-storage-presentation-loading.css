@@ -1,0 +1,23 @@
+.storage-presentation-loading {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  color: #a8a8a8;
+  font-size: 12px;
+  text-align: center;
+}
+
+.storage-workspace.storage-presentation-loading-workspace {
+  height: 100%;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.storage-presentation-loading-left-rail {
+  min-height: 88px;
+}
+
+.storage-presentation-loading-right-rail {
+  min-height: 120px;
+}

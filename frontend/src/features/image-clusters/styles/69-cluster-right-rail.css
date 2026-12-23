@@ -1,0 +1,208 @@
+.cluster-right-summary {
+  gap: 10px;
+}
+
+.cluster-right-card {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid #303030;
+  background: #151515;
+}
+
+.cluster-right-card > strong {
+  font-size: 15px;
+}
+
+.cluster-right-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.cluster-right-metrics > div {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  padding: 7px 8px;
+  border: 1px solid #303030;
+  background: #151515;
+}
+
+.cluster-right-metrics span {
+  color: #a8a8a8;
+  font-size: 12px;
+}
+
+.cluster-right-metrics strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.cluster-presentation-loading {
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  color: #a8a8a8;
+}
+
+.cluster-presentation-loading-workspace {
+  min-height: 320px;
+}
+
+.cluster-presentation-loading-right-rail {
+  min-height: 180px;
+}
+
+.cluster-right-representative {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #252525;
+}
+
+.cluster-right-thumb {
+  min-width: 0;
+  height: 56px;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  overflow: hidden;
+  border: 1px solid #303030;
+  background: #0d0d0d;
+}
+
+.cluster-right-thumb img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.cluster-right-representative > span:last-child {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.cluster-right-representative small {
+  color: #a0a0a0;
+}
+
+.cluster-right-representative .cluster-right-note {
+  color: #8d8d8d;
+  line-height: 1.3;
+}
+
+.cluster-right-representative strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cluster-right-list {
+  display: grid;
+  gap: 7px;
+}
+
+.cluster-right-list > div {
+  min-width: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid #252525;
+  padding-bottom: 6px;
+}
+
+.cluster-right-list > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.cluster-right-list strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.cluster-right-list .cluster-right-path-row {
+  align-items: flex-start;
+}
+
+.cluster-right-list .cluster-right-path {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.cluster-right-warning-list {
+  margin: 0;
+  padding-left: 18px;
+  color: #a0a0a0;
+  line-height: 1.45;
+}
+
+.cluster-right-warning-list li + li {
+  margin-top: 4px;
+}
+
+.cluster-similarity-settings label,
+.cluster-weight-list label {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.cluster-similarity-settings select,
+.cluster-similarity-settings input {
+  width: 100%;
+  min-width: 0;
+}
+
+.cluster-similarity-settings details {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.cluster-similarity-settings summary {
+  cursor: pointer;
+  color: #d8d8d8;
+}
+
+.cluster-weight-list {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.cluster-weight-list span,
+.cluster-feature-availability span,
+.cluster-similarity-settings label > span {
+  color: #a0a0a0;
+}
+
+.cluster-feature-availability {
+  display: grid;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #252525;
+}
+
+.cluster-feature-availability > div {
+  display: flex;
+  min-width: 0;
+  justify-content: space-between;
+  gap: 8px;
+}
