@@ -14,13 +14,20 @@ ArchiveSystem 是运行在本机的素材库。它给分散在各个硬盘里的
 - **不敢动**：原始素材只读。程序不移动、不改名、不删除原文件，派生数据只写入素材根目录下的 `.archivesystem/` 和应用数据目录。
 - **不想上传**：数据库、向量库、模型推理都在本机，服务只监听 `127.0.0.1`。
 
+![操作演示：查看照片信息、按相似画面搜索、在三维空间里整理相似图片](docs/images/demo.webp)
+
+<details>
+<summary>更多界面：图库、三维聚类、单图查看</summary>
+
 ![图库：目录树、缩略图网格、EXIF 与相似搜索](docs/images/library.webp)
 
 ![三维聚类：按画面相似度分组整理](docs/images/clusters.webp)
 
 ![单图查看：直方图、白平衡与基础调整](docs/images/loupe.webp)
 
-> 截图里的 48 张图片全部由程序生成。向量来自演示用的颜色布局占位模型（界面显示为 `demo_color_layout_placeholder`），不是 OpenCLIP，因此截图只展示界面，不代表检索效果。
+</details>
+
+> 演示和截图里的 48 张图片全部由程序生成，演示中的计算等待已快进。向量来自演示用的颜色布局占位模型（界面显示为 `demo_color_layout_placeholder`），不是 OpenCLIP，因此这些画面只展示界面，不代表检索效果。
 
 ## 主要功能
 
