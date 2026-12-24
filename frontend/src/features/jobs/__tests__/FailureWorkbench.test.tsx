@@ -153,6 +153,28 @@ describe("FailureWorkbench", () => {
 
     expect(apiMocks.retryJob).not.toHaveBeenCalled();
   });
+
+  it("disables item selection until the refresh after resolving finishes", async () => {
+    apiMocks.listJobs.mockResolvedValue([makeJob()]);
+    apiMocks.failureSummary.mockResolvedValue(makeSummary());
+    apiMocks.listJobItems.mockResolvedValue([makeItem()]);
+    let finishResolve: (value: { updated_items: number }) => void = () => undefined;
+    apiMocks.resolveJobItems.mockReturnValue(new Promise((resolve) => (finishResolve = resolve)));
+
+    render(<FailureWorkbench selectedRootId="" onError={vi.fn()} />);
+
+    await waitFor(() => expect(screen.getByText("source missing")).toBeTruthy());
+    await waitForIdle();
+    const checkbox = () => screen.getByRole("checkbox") as HTMLInputElement;
+    expect(checkbox().disabled).toBe(false);
+    fireEvent.click(checkbox());
+    fireEvent.click(screen.getByRole("button", { name: "标记解决" }));
+
+    expect(checkbox().disabled).toBe(true);
+    finishResolve({ updated_items: 1 });
+    await waitForIdle();
+    expect(checkbox().disabled).toBe(false);
+  });
 });
 
 // 操作后组件会重新加载并清空勾选；忙碌状态结束后再继续，避免勾选被随后的刷新清掉。

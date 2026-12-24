@@ -222,6 +222,7 @@ export function FailureWorkbench({ selectedRootId, onError }: FailureWorkbenchPr
                     <input
                       type="checkbox"
                       checked={selectedItemIds.includes(item.item_id)}
+                      disabled={busy}
                       onChange={(event) => toggleItem(item.item_id, event.target.checked)}
                     />
                     <span>{item.status}</span>
